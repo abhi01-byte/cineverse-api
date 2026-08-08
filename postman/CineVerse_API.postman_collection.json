@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "cineverse-api-collection",
+    "name": "CineVerse API",
+    "description": "Movie Management REST API - Spring Boot Assignment #1.\nBase URL: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Movies",
+      "item": [
+        {
+          "name": "1. Create Movie (POST /movies)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "http://localhost:8080/movies", "host": ["http://localhost:8080"], "path": ["movies"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Inception\",\n  \"genre\": \"Sci-Fi\",\n  \"language\": \"English\",\n  \"releaseYear\": 2010,\n  \"rating\": 8.8,\n  \"duration\": 148,\n  \"director\": \"Christopher Nolan\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Get All Movies (GET /movies)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/movies", "host": ["http://localhost:8080"], "path": ["movies"] }
+          }
+        },
+        {
+          "name": "3. Get Movie By Id (GET /movies/:id)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/movies/1", "host": ["http://localhost:8080"], "path": ["movies", "1"] }
+          }
+        },
+        {
+          "name": "4. Update Movie (PUT /movies/:id)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "http://localhost:8080/movies/1", "host": ["http://localhost:8080"], "path": ["movies", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Inception\",\n  \"genre\": \"Sci-Fi\",\n  \"language\": \"English\",\n  \"releaseYear\": 2010,\n  \"rating\": 9.0,\n  \"duration\": 148,\n  \"director\": \"Christopher Nolan\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5. Delete Movie (DELETE /movies/:id)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/movies/1", "host": ["http://localhost:8080"], "path": ["movies", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filters",
+      "item": [
+        { "name": "By Genre (GET /movies/genre/:genre)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/genre/Sci-Fi", "host": ["http://localhost:8080"], "path": ["movies","genre","Sci-Fi"] } } },
+        { "name": "By Language (GET /movies/language/:language)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/language/Telugu", "host": ["http://localhost:8080"], "path": ["movies","language","Telugu"] } } },
+        { "name": "By Director (GET /movies/director/:director)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/director/Christopher%20Nolan", "host": ["http://localhost:8080"], "path": ["movies","director","Christopher Nolan"] } } },
+        { "name": "By Rating (GET /movies/rating/:rating)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/rating/8.8", "host": ["http://localhost:8080"], "path": ["movies","rating","8.8"] } } },
+        { "name": "By Year (GET /movies/year/:year)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/year/2010", "host": ["http://localhost:8080"], "path": ["movies","year","2010"] } } }
+      ]
+    },
+    {
+      "name": "Pagination & Sorting",
+      "item": [
+        { "name": "Paged (GET /movies?page=0&size=5)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies?page=0&size=5", "host": ["http://localhost:8080"], "path": ["movies"], "query": [ { "key":"page","value":"0" }, { "key":"size","value":"5" } ] } } },
+        { "name": "Sorted (GET /movies?sortBy=rating)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies?sortBy=rating", "host": ["http://localhost:8080"], "path": ["movies"], "query": [ { "key":"sortBy","value":"rating" } ] } } },
+        { "name": "Paged + Sorted (GET /movies?page=0&size=5&sortBy=title)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies?page=0&size=5&sortBy=title", "host": ["http://localhost:8080"], "path": ["movies"], "query": [ { "key":"page","value":"0" }, { "key":"size","value":"5" }, { "key":"sortBy","value":"title" } ] } } }
+      ]
+    },
+    {
+      "name": "Bonus Endpoints",
+      "item": [
+        { "name": "Search (GET /movies/search?title=Avengers)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/search?title=Avengers", "host": ["http://localhost:8080"], "path": ["movies","search"], "query": [ { "key":"title","value":"Avengers" } ] } } },
+        { "name": "Top Rated (GET /movies/top-rated)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/top-rated", "host": ["http://localhost:8080"], "path": ["movies","top-rated"] } } },
+        { "name": "Latest (GET /movies/latest)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/latest", "host": ["http://localhost:8080"], "path": ["movies","latest"] } } },
+        { "name": "Count By Genre (GET /movies/count/genre/:genre)",
+          "request": { "method": "GET", "url": { "raw": "http://localhost:8080/movies/count/genre/Action", "host": ["http://localhost:8080"], "path": ["movies","count","genre","Action"] } } }
+      ]
+    }
+  ]
+}
